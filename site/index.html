@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fire damage review · Contents inventory</title>
+<meta name="description" content="Private review of a fire and smoke contents inventory. Approve or flag each item.">
+<meta name="theme-color" content="#F3EFE7">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=live12">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-inner">
+    <div class="brand">
+      <p class="eyebrow">Sample household · fire and smoke</p>
+      <h1 class="title">Review the inventory</h1>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="progress-row">
+        <span class="progress-count"><strong id="leftCount">–</strong> of <span id="totalCount">–</span> left</span>
+        <span class="progress-pct" id="pct">0% done</span>
+      </div>
+      <div class="bar"><span id="bar" style="width:0%"></span></div>
+    </div>
+    <div class="who-priv" id="whoPriv" hidden><span class="who-priv-name" id="whoPrivName"></span><button type="button" class="link-btn" id="switchWho">Switch person</button></div>
+    <div class="who" role="radiogroup" aria-label="Who is reviewing">
+      <button type="button" role="radio" aria-checked="false" data-who="Alex">Alex</button>
+      <button type="button" role="radio" aria-checked="false" data-who="Jordan">Jordan</button>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="mode-row"><button type="button" class="btn btn-ghost" id="modeToggle">Show as a list</button><button type="button" class="btn btn-quiet" id="menuDone">Done</button></div>
+    <div class="chips" role="tablist" aria-label="Show">
+      <button class="chip on" data-filter="remaining" role="tab" aria-selected="true">Remaining <span data-c="remaining"></span></button>
+      <button class="chip" data-filter="approved" role="tab" aria-selected="false">Approved <span data-c="approved"></span></button>
+      <button class="chip" data-filter="flagged" role="tab" aria-selected="false">Flagged <span data-c="flagged"></span></button>
+      <button class="chip" data-filter="all" role="tab" aria-selected="false">All <span data-c="all"></span></button>
+      <button class="chip chip-retake" data-filter="retake" role="tab" aria-selected="false" hidden>Retake <span data-c="retake"></span></button>
+      <button class="chip chip-nip" data-filter="notinphoto" role="tab" aria-selected="false" hidden>Not in photo <span data-c="notinphoto"></span></button>
+    </div>
+    <div class="selects">
+      <label class="select"><span class="label">Sort</span>
+        <select id="sort">
+          <option value="unreviewed">Unreviewed first</option>
+          <option value="value-desc">Value, high to low</option>
+          <option value="value-asc">Value, low to high</option>
+          <option value="location">Location</option>
+          <option value="tag">Replace, then Clean</option>
+          <option value="number">Item #</option>
+        </select>
+      </label>
+      <label class="select"><span class="label">Location</span>
+        <select id="loc">
+          <option value="">Everywhere</option>
+          <option>Alex's storage</option>
+          <option>Jordan's storage</option>
+          <option>Carport</option>
+          <option>Greenhouse</option>
+        </select>
+      </label>
+      <label class="select"><span class="label">Reviewed by</span>
+        <select id="by">
+          <option value="">Anyone</option>
+          <option>Alex</option>
+          <option>Jordan</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+
+<div class="preview-note" id="loadNote" role="status">Loading the inventory from the sheet…</div>
+
+<div class="layout">
+  <main id="feed" class="feed" aria-label="Items to review"><div class="empty"><h3>Loading…</h3><p>Reading the inventory sheet.</p></div></main>
+  <aside class="side" aria-label="Summary">
+    <section class="side-block">
+      <h2 class="side-title">Totals</h2>
+      <dl class="totals">
+        <div><dt>Approved</dt><dd id="tApproved">$0.00</dd></div>
+        <div><dt>Flagged</dt><dd id="tFlagged">$0.00</dd></div>
+        <div><dt>Not reviewed</dt><dd id="tLeft">$0.00</dd></div>
+        <div class="sum"><dt id="tAllLabel">All items</dt><dd id="tAll">$0.00</dd></div>
+      </dl>
+    </section>
+    <section class="side-block">
+      <h2 class="side-title">How this works</h2>
+      <ol class="how">
+        <li><b>Approve</b> anything that looks right. Tap again to undo. A whole bin can be approved at once, or undone the same way.</li>
+        <li><b>Flag</b> anything that’s off and pick what’s wrong. It stays on the page. Tap the flag again to unflag it.</li>
+        <li>Open an item to <b>fix its name, price, quantity, or description</b>. Tap the value to edit. The original stays on the sheet and you can revert.</li>
+        <li>Every item needs an <b>age</b> and a <b>condition</b> (Above Average is already selected; pick New, Average, or Below Average if that fits better). You can set a whole bin at once, then change any one item.</li>
+        <li>Items over $100 also ask for brand, what you paid, and a receipt if you have one. You can attach a file to any item.</li>
+      </ol>
+      <p class="side-fine">Every tap saves to the sheet right away, with your name and the time. On a phone, swipe an item right to approve it or left to flag it. Tap a photo to open it full screen and zoom in.</p>
+    </section>
+  </aside>
+</div>
+
+<div class="dock" id="dock">
+  <span class="dock-count"><strong id="dockLeft">17</strong> left</span>
+  <button class="btn btn-primary" type="button" id="nextBtn">Next unreviewed</button>
+</div>
+
+<div class="deck" id="deck" hidden>
+  <div class="dk-top">
+    <div class="dk-row"><span class="dk-count" id="dkCount">–</span><button type="button" class="dk-who" id="dkWho"></button><button type="button" class="dk-menu" id="dkMenu" aria-expanded="false" aria-controls="top">Menu</button></div>
+    <div class="dk-bar" aria-hidden="true"><span id="dkBar"></span></div>
+  </div>
+  <div class="dk-stage" id="dkStage"></div>
+  <nav class="dk-nav" aria-label="Move between items">
+    <button type="button" class="btn btn-ghost" id="dkPrev">Previous</button>
+    <button type="button" class="btn btn-ghost" id="dkSkip">Skip</button>
+    <button type="button" class="btn btn-primary" id="dkNext">Next</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastAct" hidden></button><button type="button" id="undo">Undo</button></div>
+
+
+<div id="whoModal" class="who-modal" hidden role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+  <div class="who-box">
+    <h2 id="whoTitle">Who’s reviewing?</h2>
+    <p>Your name is saved with every approval, flag, and edit.</p>
+    <div class="who-picks"><button type="button" class="btn btn-quiet" data-pick="Alex">Alex</button><button type="button" class="btn btn-quiet" data-pick="Jordan">Jordan</button><button type="button" class="btn btn-quiet" data-pick="Admin" data-priv hidden>Admin</button><button type="button" class="btn btn-ghost" data-pick="view" data-priv hidden>View only</button></div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-close" aria-label="Close photo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  <div class="lb-stage"><img alt="" draggable="false"></div>
+  <div class="lb-tools">
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo" hidden>‹</button>
+    <button type="button" class="lb-zoom-out" aria-label="Zoom out">−</button>
+    <span class="lb-zoom-label">1×</span>
+    <button type="button" class="lb-zoom-in" aria-label="Zoom in">+</button>
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo" hidden>›</button>
+    <span class="lb-count"></span>
+  </div>
+</div>
+
+<script src="app.js?v=live12"></script>
+</body>
+</html>

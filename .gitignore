@@ -1,0 +1,9 @@
+site/config.json
+site/photos/
+photos-original/
+test/out/
+node_modules/
+__pycache__/
+*.xlsx
+*.csv
+.env
